@@ -1,0 +1,227 @@
+# switchmeter-ma configuration, version 1.0.4
+# ---------------------------------------------------------------------------
+# Everything that used to be a Python literal is declared here so that it can be
+# reviewed, cited, and sensitivity-tested without touching code. Each block
+# documents *why* the value exists. Nothing here is a per-word override list.
+# ---------------------------------------------------------------------------
+
+version: "1.6.3"
+
+paths:
+  # Lexicon bundle shipped with the study (DODa, Gist, Bodhwani, Ipekdk).
+  # Relative paths are resolved against the repository root.
+  lexicons: "../lexicons"
+  outputs: "results"
+  data: "data"
+
+frequency:
+  # Language identification is decided on ONE comparable scale: occurrences per
+  # million tokens inside each language's reference word-frequency list
+  # (pyspellchecker). This replaces the previous per-language raw-count gates
+  # (en > 500, fr > 50, es > 50, it > 50), which were not comparable.
+  languages: ["en", "fr", "es", "it"]
+  # >= strong: confident single-language attribution.
+  min_pm_strong: 2.0
+  # >= weak and no strong competitor: "rare but attested" open-class word.
+  min_pm_weak: 0.02
+  # A competitor at >= ratio * best_score makes the token a cognate.
+  cognate_ratio: 0.5
+  # A token attested in two languages is resolved by co-text; only languages
+  # within this factor of the strongest count as candidates.
+  cognate_span: 10.0
+  # Single characters are never attributed by frequency: "w"/"f" have non-zero
+  # counts in every reference dictionary because they are letters, but in Darija
+  # they are the prepositions "and"/"in". Closed-class one-letter words ("a", "I")
+  # are caught by the stopword rule before this point.
+  single_char_max_len: 1
+
+darija:
+  # Words that are Darija conjunctions, not English letters/words.
+  conjunctions: [o, w]
+  # Attestation resource built from the DODa parallel sentence corpus
+  # (48,839 Darija sentences, 220,529 tokens) that ships inside the lexicon
+  # bundle. Used to (a) accept vernacular tokens the curated categories miss and
+  # (b) validate morphological stems, replacing hard-coded "Maghrebi onset"
+  # prefix lists with corpus evidence.
+  sentences_file: "doda/sentences_sentences.csv"
+  min_attest_count: 2        # minimum occurrences to count as attested
+  min_stem_count: 3          # minimum stem occurrences for decomposition
+  # A curated Darija word that is also a frequent European word is treated as a
+  # cross-lingual homograph (resolved by context) once it is attested this often.
+  cognate_min_attest: 3
+  # A gazetteer entry loses to a Darija word that the corpus attests this often
+  # ("safi" is the city of Safi, but overwhelmingly the Darija word for "enough").
+  gazetteer_min_attest: 20
+  # Likewise for an English slang abbreviation ("mra" is the Darija word for woman).
+  slang_min_attest: 5
+  # A token that appears in the English word list can still be Darija ("safi",
+  # "kora"); it needs this many corpus attestations to outrank the English reading.
+  wordlist_min_attest: 5
+  heldout_fraction: 0.10     # reserved for the external validation in evaluate.py
+  heldout_salt: "switchmeter-ma-1.0-ds"  # deterministic split, no RNG state
+
+morphology:
+  # Productive Maghrebi affixes. Declarative, applied only when the resulting
+  # stem is *attested* in the Darija corpus.
+  min_token_len: 4
+  min_stem_len: 3
+  definite_articles: ["l", "el", "al"]
+  prepositions: ["f", "b"]
+  comitative: ["m3a"]
+  aspect_prefixes: ["ka", "ta"]
+  person_prefixes: ["n", "t", "y"]
+  negation: ["ma", "ch"]
+  plural_suffixes: ["at", "in"]
+  collective_suffixes: ["awa"]
+  enclitics: ["houm", "hom", "koum", "kom", "ha", "na", "ka", "ek"]
+
+prior:
+  # Pass 1 establishes the comment's dominant variety; pass 2 uses it to break
+  # cognate ties and to constrain weak evidence. A comment needs at least three
+  # linguistic tokens before a majority counts (_document_prior).
+  dominance_threshold: 0.6
+  # In the frequency step, the prior language wins when its score is within this
+  # factor of the best score (regime: en 2.63 vs it 6.16 -> 2.63*3 >= 6.16).
+  margin: 3.0
+  # In context resolution, a near-tie goes to the prior within this factor.
+  context_margin: 1.5
+
+arabizi:  # Digits that encode Arabic consonants in Arabizi. A digit may only count as a
+  # phoneme substitution when it is *inside* a token (i.e. followed by a letter),
+  # which excludes product/version strings such as "ps5", "mp3", "note9".
+  phoneme_digits: "379528"
+  # Digits that are never Arabizi (0/1/4/6 are vowel-like or leetspeak).
+  excluded_digits: "0146"
+  min_letters: 2
+
+ner:
+  model: "en_core_web_lg"
+  fallback_model: "en_core_web_sm"
+  # When true, a missing primary model is a hard error instead of a silent
+  # downgrade. The two English models disagree on real tokens, sm tags "Regime"
+  # as ORG and "623AD" as ORG; lg tags "Facebook" and "Facebookified" as ORG, so a
+  # silent fallback makes published numbers unreproducible. Set false only to run
+  # a quick local smoke test, and say so in provenance.
+  strict_model: true
+  valid_labels: ["PERSON", "ORG", "GPE", "LOC", "FAC", "PRODUCT", "EVENT"]
+  # Labels that outrank lexical evidence (toponyms/institutions are preserved).
+  protected_labels: ["GPE", "LOC", "FAC", "ORG", "PRODUCT", "EVENT"]
+  max_entity_tokens: 4
+  # An English NER model applied to French/Spanish/Darija text invents entities out
+  # of capitalised words. Spans are therefore only trusted when at least this share
+  # of the document's classified linguistic tokens is English. The toponym
+  # gazetteer is language-independent and is always applied.
+  min_english_token_share: 0.5
+  # A token is stripped of an entity label when it is attested vocabulary and the
+  # label is not protected. No orthographic onset lists are involved.
+
+toponyms:
+  # Data-driven gazetteer: the English gloss column of DODa's places category.
+  places_file: "doda/semantic categories_places.csv"
+  # Glosses in that column that are common nouns rather than place names.
+  gloss_stoplist:
+    ["planet", "continent", "country", "city", "capital", "village", "town",
+     "region", "sea", "ocean", "river", "mountain", "island", "desert",
+     "world", "place", "area", "street", "market", "beach"]
+
+tokenizer:
+  # Emoji become explicit NON_LINGUISTIC tokens instead of being silently
+  # dropped (dropping them made short reactions look like empty text).
+  count_emoji: true
+  # Hashtags and @mentions are kept as tokens but marked non-linguistic.
+  count_hashtags: true
+  # Split a concatenated English compound (webapp -> web + app). OFF by default:
+  # enabled, it also chopped ordinary words into fragments (students -> stu+dents,
+  # muslim -> mus+lim, congrats -> con+grats) because no dictionary or frequency
+  # threshold can certify a boundary inside a short string. Turn it on only for an
+  # ablation; unsplittable compounds then fall into the transparent OOV gap.
+  split_compound: false
+
+reference:
+  # Dataset-derived proper nouns (Moroccan places, world countries). Run
+  # `python scripts/build_reference_lists.py` once, or the notebook's fetch cell.
+  # Files are read from data/reference/{cities,countries}.csv.
+  auto_download: false
+  cities_file: "data/reference/cities.csv"
+  countries_file: "data/reference/countries.csv"
+
+metrics:
+  # Denominator for per-comment switch density: "segments" divides transitions by
+  # the number of *possible* switch points inside contiguous linguistic runs.
+  switch_denominator: "segments"
+  bootstrap_iterations: 2000
+  confidence_level: 0.95
+  # Matrix language for Embedded-to-Matrix Ratio and TDI:
+  # "auto" selects each comment's dominant linguistic variety automatically;
+  # set a fixed language name (e.g. "English", "French") to pin one matrix.
+  matrix_language: "auto"
+
+evaluation:
+  # The gold file uses "Arabic Script" in its *language* column, i.e. it encodes
+  # script as a language. For an apples-to-apples comparison the predicted
+  # "Arabic" language label is mapped onto the gold convention here. The engine's
+  # own output keeps language and script separate.
+  language_merge:
+    Arabic: "Arabic Script"
+  # Categories that are compared against the human gold set after merging.
+  # DARIJA_ATTESTED is new in 1.0-ds and has no gold counterpart.
+  category_merge:
+    DARIJA_ATTESTED: "DARIJA_LEXICON"
+    ENGLISH_CLITIC: "ENGLISH_MATRIX"
+  # Gold rows whose label is outside the taxonomy are flagged, not silently
+  # coerced.
+  off_taxonomy_labels: ["OFF_LIST", "DARIJA_EMBEDDED"]
+
+paths_note: >
+  Outputs are written under paths.outputs with the version in the filename, and a
+  provenance.json records corpus hash, lexicon hashes, model name and versions.
+
+# ---------------------------------------------------------------------------
+# HARDCODED LEXICAL KNOWLEDGE
+# Everything below is hand-written knowledge, kept in one place so it is visible
+# and auditable. Datasets (DODa, madina, world_countries) live elsewhere.
+# ---------------------------------------------------------------------------
+hardcoded:
+  # Single-letter and sound-level knowledge used by the morphology and skeleton rules.
+  # Darija bound prefixes, longest first: fl/bl/dl before single letters.
+  article_letters: ["fl", "bl", "dl", "l", "b", "f", "d", "w", "k"]
+  sentence_final_letters: ["l", "b", "d", "f", "w"]
+  clitic_tails: ["s", "t", "re", "ve", "ll", "d", "m"]
+  cmc_phonograms: [["u", "you"], ["r", "are"]]
+  skeleton_sounds:
+    [["ch", "S"], ["sh", "S"], ["kh", "X"], ["gh", "G"], ["th", "T"], ["dh", "D"],
+     ["ou", "u"]]
+  skeleton_digits: [["5", "X"], ["9", "K"], ["3", "E"], ["7", "H"]]
+  skeleton_vowels: ["a", "e", "i", "o", "u", "y"]
+  # Productive English prefixes used for hyphenated compounds (anti-muslim).
+  english_prefixes:
+    ["anti", "non", "semi", "multi", "self", "pro", "pre", "post", "un", "re",
+     "co", "inter", "intra", "sub", "super", "hyper", "micro", "macro", "ultra",
+     "auto", "bio", "eco", "geo", "neo", "pan", "trans", "over", "under", "mid",
+     "high", "low", "long", "short", "well", "ill", "socio", "psycho", "techno"]
+  # British -> American spelling, checked against the reference lists.
+  uk_to_us:
+    [["isation", "ization"], ["tre", "ter"], ["ising", "izing"], ["ised", "ized"], ["ise", "ize"],
+     ["ysed", "yzed"], ["yse", "yze"], ["ouring", "oring"], ["oured", "ored"],
+     ["our", "or"], ["lled", "led"], ["lling", "ling"]]
+  # Regular English inflections: [suffix, replacement].
+  inflections:
+    [["ies", "y"], ["ing", ""], ["ing", "e"], ["es", ""], ["es", "e"], ["ed", ""],
+     ["ed", "e"], ["ly", ""], ["er", ""], ["est", ""], ["s", ""]]
+  # Productive English derivational suffixes (Facebookified).
+  derivations:
+    ["ification", "ified", "ifies", "ifying", "ization", "isation", "ised",
+     "ising", "ness", "ism", "ish", "like", "based", "driven"]
+  # French elided articles/pronouns (l'immigration, qu'il).
+  french_elision: ["l", "d", "n", "j", "m", "t", "s", "c", "qu", "jusqu", "lorsqu", "puisqu"]
+  # Romance derivational suffixes -> languages they identify.
+  romance_suffixes:
+    [["ciones", ["es"]], ["ismos", ["es", "it"]], ["istas", ["es", "it"]],
+     ["dades", ["es"]], ["zione", ["it"]], ["zioni", ["it"]], ["cion", ["es"]],
+     ["ismo", ["es", "it"]], ["ista", ["es", "it"]], ["dad", ["es"]],
+     ["ita", ["it"]], ["tion", ["fr"]], ["ance", ["fr"]],
+     ["ence", ["fr"]], ["ité", ["fr"]]]
+  # CMC laughter: repeated syllable pairs, plus lexicalised acronyms.
+  laughter_syllables: ["ha", "he", "ho", "hi", "eh"]
+  laughter_acronyms: ["lol", "lolol", "lmao", "rofl", "mdr", "ptdr", "xd", "xdd"]
+  fillers: ["hm", "mm", "ah", "oh", "uh", "eh"]

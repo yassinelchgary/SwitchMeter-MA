@@ -1,0 +1,69 @@
+# Known proper nouns, reviewed by hand.
+# ---------------------------------------------------------------------------
+# These are *lexical facts about the world*, not language evidence: a platform
+# name is a product, a country acronym is a place. Without this file each one is
+# decided by whatever reference list happens to be larger, which is why 1.0-ds
+# classified "usa" as Italian ("usa" = "he uses", 61.8/M) and "instagram" as
+# Moroccan Darija (the DODa sentence corpus mentions it).
+#
+# The rule is applied before frequency, attestation and the gazetteer, so a listed
+# word can never be classified as a language token. Add entries only with a label:
+#   PRODUCT | ORG | GPE | LOC | FAC | EVENT
+#
+# Keep this list short and boring. It is not a place to fix individual
+# classification errors: those go through `switchmeter-ma oov-triage` and
+# data/supplemental_lexicon.csv.
+
+proper_nouns:
+  # social platforms and products
+  instagram: PRODUCT
+  insta: PRODUCT
+  facebook: PRODUCT
+  fb: PRODUCT
+  messenger: PRODUCT
+  whatsapp: PRODUCT
+  telegram: PRODUCT
+  tiktok: PRODUCT
+  twitter: PRODUCT
+  snapchat: PRODUCT
+  linkedin: PRODUCT
+  youtube: PRODUCT
+  reddit: PRODUCT
+  discord: PRODUCT
+  netflix: PRODUCT
+  spotify: PRODUCT
+  google: ORG
+  amazon: ORG
+
+  # country / bloc acronyms
+  usa: GPE
+  uk: GPE
+  uae: GPE
+  eu: ORG
+  un: ORG
+  nato: ORG
+  isis: ORG
+  daesh: ORG
+
+  # Moroccan place spelling variants the DODa gloss does not cover
+  fes: GPE        # the English gloss in DODa's places table is "fez"
+  marrakesh: GPE
+  casablanca: GPE
+
+  # countries used as common misspelling targets ("morroco", "portugual")
+  morocco: GPE
+  algeria: GPE
+  tunisia: GPE
+  egypt: GPE
+  spain: GPE
+  france: GPE
+  italy: GPE
+  portugal: GPE
+  germany: GPE
+  belgium: GPE
+  netherlands: GPE
+
+  # regions
+  sahara: LOC
+  sahel: LOC
+  maghreb: LOC

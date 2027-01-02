@@ -1,0 +1,117 @@
+﻿token,language,category,approved,reviewer,notes
+instagram,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (PRODUCT)
+insta,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (PRODUCT)
+facebook,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (PRODUCT)
+fb,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (PRODUCT)
+messenger,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (PRODUCT)
+whatsapp,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (PRODUCT)
+telegram,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (PRODUCT)
+tiktok,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (PRODUCT)
+twitter,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (PRODUCT)
+snapchat,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (PRODUCT)
+linkedin,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (PRODUCT)
+youtube,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (PRODUCT)
+reddit,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (PRODUCT)
+discord,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (PRODUCT)
+netflix,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (PRODUCT)
+spotify,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (PRODUCT)
+google,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (ORG)
+amazon,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (ORG)
+usa,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (GPE)
+uk,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (GPE)
+uae,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (GPE)
+eu,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (ORG)
+un,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (ORG)
+nato,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (ORG)
+isis,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (ORG)
+daesh,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (ORG)
+fes,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (GPE)
+marrakesh,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (GPE)
+casablanca,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (GPE)
+morocco,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (GPE)
+algeria,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (GPE)
+tunisia,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (GPE)
+egypt,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (GPE)
+spain,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (GPE)
+france,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (GPE)
+italy,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (GPE)
+portugal,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (GPE)
+germany,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (GPE)
+belgium,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (GPE)
+netherlands,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (GPE)
+sahara,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (LOC)
+sahel,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (LOC)
+maghreb,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,proper noun (LOC)
+alhamdulillah,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+astaghfirullah,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+bismillah,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+eid,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+fatwa,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+fitna,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+hadith,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+hajj,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+halal,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+haram,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+hijab,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+iftar,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+imam,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+inshallah,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+jihad,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+koran,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+madrasa,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+mashallah,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+minaret,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+quran,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+ramadan,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+salaam,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+sharia,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+sheikh,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+subhanallah,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+suhoor,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+sunna,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+ummah,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+wallah,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+zakat,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+inshaallah,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+inchallah,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+insha'allah,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+niqab,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+tafsir,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+fiqh,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+sunnah,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+aqidah,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+muezzin,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+burqa,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+keffiyeh,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+tagine,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+harira,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+hammam,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+souk,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+riad,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+kasbah,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+dabke,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+couscous,English,ARABIC_LOAN,yes,Yassine Lchgary,Arabic loan in English
+nasrallah,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,"OOV triage, run 3"
+aviv,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,"OOV triage, run 3"
+melilla,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,"OOV triage, run 3"
+al-bukhari,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,"OOV triage, run 3"
+subreddit,English,ENGLISH_MATRIX,yes,Yassine Lchgary,"OOV triage, run 3"
+maghrebis,English,ENGLISH_MATRIX,yes,Yassine Lchgary,"OOV triage, run 3"
+anonymized,English,ENGLISH_MATRIX,yes,Yassine Lchgary,"OOV triage, run 3"
+morrocans,English,ENGLISH_TYPO,yes,Yassine Lchgary,"OOV triage, run 3"
+harrasment,English,ENGLISH_TYPO,yes,Yassine Lchgary,"OOV triage, run 3"
+harrassed,English,ENGLISH_TYPO,yes,Yassine Lchgary,"OOV triage, run 3"
+tf,English,ENGLISH_SLANG,yes,Yassine Lchgary,"OOV triage, run 3"
+gpt,English,ENGLISH_SLANG,yes,Yassine Lchgary,"OOV triage, run 3"
+femboy,English,ENGLISH_SLANG,yes,Yassine Lchgary,"OOV triage, run 3"
+20s,Non-Linguistic,NON_LINGUISTIC,yes,Yassine Lchgary,"OOV triage, run 3"
+hergawa,Moroccan Arabic,DARIJA_LEXICON,yes,Yassine Lchgary,"OOV triage, run 4"
+hargawa,Moroccan Arabic,DARIJA_LEXICON,yes,Yassine Lchgary,"OOV triage, run 4"
+laykhlihom,Moroccan Arabic,DARIJA_LEXICON,yes,Yassine Lchgary,"OOV triage, run 4"
+polisario,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,"OOV triage, run 4"
+falasteen,Named Entity,NAMED_ENTITY,yes,Yassine Lchgary,"OOV triage, run 4"
+hijabis,English,ARABIC_LOAN,yes,Yassine Lchgary,"OOV triage, run 4"
+redditors,English,ENGLISH_SLANG,yes,Yassine Lchgary,"OOV triage, run 4"
+9/11,Non-Linguistic,NON_LINGUISTIC,yes,Yassine Lchgary,"OOV triage, run 4"
+1/100,Non-Linguistic,NON_LINGUISTIC,yes,Yassine Lchgary,"OOV triage, run 4"
+in-book,English,ENGLISH_MATRIX,yes,Yassine Lchgary,"OOV triage, run 4"

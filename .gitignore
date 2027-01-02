@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+scripts/
+tests/
+lexicons/
+results/
+dist/*.zip
+data/user_lexicon.csv
+data/darija_corpus_types.csv
+data/attestation_counts.csv
+data/reference/

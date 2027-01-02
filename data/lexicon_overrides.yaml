@@ -1,0 +1,32 @@
+# Documented, data-level corrections to third-party lexicon entries.
+# ---------------------------------------------------------------------------
+# These are *not* per-word overrides inside the classifier: they live in a data
+# file with a reason, they are recorded in provenance.json, and they are applied
+# once at load time so that a reader can audit exactly what was changed.
+#
+# Use this file only for entries that are demonstrably wrong for this corpus.
+# Anything that would change a linguistic decision should go through
+# `switchmeter-ma oov-triage` and data/supplemental_lexicon.csv instead, so that the
+# addition carries a reviewer and a date.
+
+drop:
+  # DODa's places category lists "fes" with a Saudi-Arabian gloss (the entry is
+  # for "Fes" the region, not Fez the Moroccan city). Keeping it would label the
+  # Moroccan toponym as a foreign place, and the toponym gazetteer now supplies
+  # "fez" from the same table's English column.
+  - fes
+  # Platform brand names that leaked into DODa's untranslated tables with an
+  # unrelated Darija gloss (e.g. "reddit" -> "I responded"). They are not Darija
+  # vocabulary; keeping them mislabels every mention in the corpus.
+  - reddit
+  - subreddit
+  - youtube
+  - instagram
+  - facebook
+  - twitter
+  - tiktok
+  - whatsapp
+
+notes:
+  - "fes: dropped because the DODa gloss refers to a Saudi location, not Fez, Morocco."
+  - "Social-platform brand names: dropped because the source tables are untranslated and their gloss is unrelated."
